@@ -1,0 +1,49 @@
+columns:
+  age: int64
+  job: object
+  marital: object
+  education: object
+  default_status: object
+  housing: object
+  loan: object
+  contact: object
+  month: object
+  day_of_week: object
+  duration: int64
+  campaign: int64
+  pdays: int64
+  previous: int64
+  poutcome: object
+  emp_var_rate: float64
+  cons_price_idx: float64
+  cons_conf_idx: float64
+  euribor3m: float64
+  nr_employed: float64
+  y: object
+
+
+target_column: y
+
+numeric_columns:   
+  - age
+  - duration
+  - campaign
+  - pdays
+  - previous
+  - emp_var_rate
+  - cons_price_idx
+  - cons_conf_idx
+  - euribor3m
+  - nr_employed
+
+categorical_columns:
+  - job
+  - marital
+  - education
+  - default_status
+  - housing
+  - loan
+  - contact
+  - month
+  - day_of_week
+  - poutcome

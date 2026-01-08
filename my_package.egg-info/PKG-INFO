@@ -1,0 +1,24 @@
+Metadata-Version: 2.4
+Name: my_package
+Version: 0.1.0
+Author: Always_my name
+Author-email: Yashwanth00998gmail.com
+Requires-Dist: pandas
+Requires-Dist: numpy
+Requires-Dist: matplotlib
+Requires-Dist: scikit-learn
+Requires-Dist: pyaml
+Requires-Dist: mlflow
+Requires-Dist: xgboost
+Requires-Dist: sqlalchemy
+Requires-Dist: imbalanced-learn
+Requires-Dist: mysql-connector-python
+Requires-Dist: requests
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: dagshub
+Requires-Dist: pytest
+Requires-Dist: python-multipart
+Dynamic: author
+Dynamic: author-email
+Dynamic: requires-dist

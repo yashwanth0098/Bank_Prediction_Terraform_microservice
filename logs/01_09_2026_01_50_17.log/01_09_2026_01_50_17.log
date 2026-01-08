@@ -1,0 +1,39 @@
+[2026-01-09 01:50:19,730] 22 root - INFO - Exporting the data from source to feature store
+[2026-01-09 01:50:19,730] 65 root - INFO - starting data ingestion
+[2026-01-09 01:50:19,977] 71 root - INFO - Data ingestion completed. Feature store path: Artifacts\01_09_2026_01_50_19\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:50:19,977] 25 root - INFO - Data Ingestion Completed
+[2026-01-09 01:50:19,981] 47 root - INFO - Schema file loaded successfully
+[2026-01-09 01:50:19,981] 29 root - INFO - Data Starting data validation
+[2026-01-09 01:50:19,982] 17 root - INFO - Reading data from: Artifacts\01_09_2026_01_50_19\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:50:19,982] 26 root - INFO - Columns after standardization: ['age', 'job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'duration', 'campaign', 'pdays', 'previous', 'poutcome', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed', 'y']
+[2026-01-09 01:50:19,982] 17 root - INFO - Reading data from: Artifacts\01_09_2026_01_50_19\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:50:19,982] 26 root - INFO - Columns after standardization: ['age', 'job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'duration', 'campaign', 'pdays', 'previous', 'poutcome', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed', 'y']
+[2026-01-09 01:50:19,982] 62 root - INFO - Expected columns: {'month', 'previous', 'cons_conf_idx', 'age', 'euribor3m', 'duration', 'housing', 'job', 'cons_price_idx', 'day_of_week', 'loan', 'contact', 'education', 'pdays', 'nr_employed', 'marital', 'poutcome', 'campaign', 'default_status', 'y', 'emp_var_rate'}
+[2026-01-09 01:50:19,982] 63 root - INFO - Actual columns: {'month', 'previous', 'cons_conf_idx', 'age', 'euribor3m', 'duration', 'housing', 'job', 'cons_price_idx', 'day_of_week', 'loan', 'contact', 'education', 'pdays', 'nr_employed', 'marital', 'poutcome', 'campaign', 'default_status', 'y', 'emp_var_rate'}
+[2026-01-09 01:50:19,994] 147 root - INFO - Drift report saved at: Artifacts\01_09_2026_01_50_19\data_validation\drift_report\report.yaml
+[2026-01-09 01:50:19,998] 172 root - INFO - Dataset saved at: Artifacts\01_09_2026_01_50_19\data_validation\validated\validated.csv
+[2026-01-09 01:50:19,998] 32 root - INFO - Data Validation Completed
+[2026-01-09 01:50:19,998] 52 root - INFO - DataTransformation initialized successfully
+[2026-01-09 01:50:19,998] 36 root - INFO - Data Starting data transformation
+[2026-01-09 01:50:19,998] 109 root - INFO - Starting data transformation
+[2026-01-09 01:50:19,998] 59 root - INFO - Reading data from: Artifacts\01_09_2026_01_50_19\data_validation\validated\validated.csv
+[2026-01-09 01:50:20,002] 130 root - INFO - Train-test split completed
+[2026-01-09 01:50:20,008] 71 root - INFO - Numeric columns: ['age', 'duration', 'campaign', 'pdays', 'previous', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed']
+[2026-01-09 01:50:20,010] 72 root - INFO - Categorical columns: ['job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'poutcome']
+[2026-01-09 01:50:20,020] 138 root - INFO - Encoding and scaling completed
+[2026-01-09 01:50:22,155] 146 root - INFO - Class imbalance handled using SMOTETomek
+[2026-01-09 01:50:22,164] 168 root - INFO - Transformed data and preprocessor saved successfully
+[2026-01-09 01:50:22,164] 39 root - INFO - Data Transformation Completed
+[2026-01-09 01:50:22,164] 50 root - INFO - ========== MODEL TRAINER STARTED ==========
+[2026-01-09 01:50:23,749] 1025 httpx - INFO - HTTP Request: GET https://dagshub.com/api/v1/user "HTTP/1.1 200 OK"
+[2026-01-09 01:50:23,751] 107 dagshub - INFO - Accessing as yashwanth0098
+[2026-01-09 01:50:25,051] 1025 httpx - INFO - HTTP Request: GET https://dagshub.com/api/v1/repos/yashwanth0098/Bank_Term_Deposit_Prediction_Azure_Aws "HTTP/1.1 200 OK"
+[2026-01-09 01:50:26,303] 1025 httpx - INFO - HTTP Request: GET https://dagshub.com/api/v1/user "HTTP/1.1 200 OK"
+[2026-01-09 01:50:26,311] 107 dagshub - INFO - Initialized MLflow to track repo "yashwanth0098/Bank_Term_Deposit_Prediction_Azure_Aws"
+[2026-01-09 01:50:26,311] 107 dagshub - INFO - Repository yashwanth0098/Bank_Term_Deposit_Prediction_Azure_Aws initialized!
+[2026-01-09 01:50:27,640] 53 root - INFO - MLflow Tracking URI: https://dagshub.com/yashwanth0098/Bank_Term_Deposit_Prediction_Azure_Aws.mlflow
+[2026-01-09 01:50:27,640] 54 root - INFO - MLflow Registry URI: https://dagshub.com/yashwanth0098/Bank_Term_Deposit_Prediction_Azure_Aws.mlflow
+[2026-01-09 01:50:27,640] 91 root - INFO - Loading preprocessor
+[2026-01-09 01:50:27,642] 117 root - INFO - Evaluating candidate models
+[2026-01-09 01:50:30,917] 135 root - INFO - Best model selected: xgboost
+[2026-01-09 01:50:54,573] 45 root - INFO - Model Training Completed

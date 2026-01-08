@@ -1,0 +1,15 @@
+[2026-01-09 01:21:24,436] 21 root - INFO - Exporting the data from source to feature store
+[2026-01-09 01:21:24,436] 65 root - INFO - starting data ingestion
+[2026-01-09 01:21:24,681] 71 root - INFO - Data ingestion completed. Feature store path: Artifacts\01_09_2026_01_21_24\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:21:24,681] 24 root - INFO - Data Ingestion Completed
+[2026-01-09 01:21:24,685] 47 root - INFO - Schema file loaded successfully
+[2026-01-09 01:21:24,685] 28 root - INFO - Data Starting data validation
+[2026-01-09 01:21:24,685] 17 root - INFO - Reading data from: Artifacts\01_09_2026_01_21_24\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:21:24,685] 26 root - INFO - Columns after standardization: ['age', 'job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'duration', 'campaign', 'pdays', 'previous', 'poutcome', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed', 'y']
+[2026-01-09 01:21:24,685] 17 root - INFO - Reading data from: Artifacts\01_09_2026_01_21_24\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:21:24,685] 26 root - INFO - Columns after standardization: ['age', 'job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'duration', 'campaign', 'pdays', 'previous', 'poutcome', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed', 'y']
+[2026-01-09 01:21:24,685] 62 root - INFO - Expected columns: {'month', 'duration', 'cons_conf_idx', 'previous', 'age', 'emp_var_rate', 'euribor3m', 'y', 'nr_employed', 'housing', 'contact', 'cons_price_idx', 'default_status', 'pdays', 'campaign', 'job', 'poutcome', 'marital', 'education', 'loan', 'day_of_week'}
+[2026-01-09 01:21:24,685] 63 root - INFO - Actual columns: {'month', 'duration', 'cons_conf_idx', 'previous', 'age', 'emp_var_rate', 'euribor3m', 'y', 'nr_employed', 'housing', 'contact', 'cons_price_idx', 'default_status', 'pdays', 'campaign', 'job', 'poutcome', 'marital', 'education', 'loan', 'day_of_week'}
+[2026-01-09 01:21:24,698] 147 root - INFO - Drift report saved at: Artifacts\01_09_2026_01_21_24\data_validation\drift_report\report.yaml
+[2026-01-09 01:21:24,701] 172 root - INFO - Dataset saved at: Artifacts\01_09_2026_01_21_24\data_validation\validated\validated.csv
+[2026-01-09 01:21:24,702] 31 root - INFO - Data Validation Completed

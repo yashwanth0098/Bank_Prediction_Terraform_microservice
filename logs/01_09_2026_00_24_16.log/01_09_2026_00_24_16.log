@@ -1,0 +1,12 @@
+[2026-01-09 00:24:17,569] 21 root - INFO - Exporting the data from source to feature store
+[2026-01-09 00:24:17,569] 65 root - INFO - starting data ingestion
+[2026-01-09 00:24:17,820] 71 root - INFO - Data ingestion completed. Feature store path: Artifacts\01_09_2026_00_24_17\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 00:24:17,820] 24 root - INFO - Data Ingestion Completed
+[2026-01-09 00:24:17,824] 44 root - INFO - Schema file loaded successfully
+[2026-01-09 00:24:17,824] 28 root - INFO - Data Starting data validation
+[2026-01-09 00:24:17,824] 52 root - INFO - Reading data from: Artifacts\01_09_2026_00_24_17\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 00:24:17,826] 52 root - INFO - Reading data from: Artifacts\01_09_2026_00_24_17\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 00:24:17,829] 65 root - INFO - Expected columns: {'cons.conf.idx', 'campaign', 'default', 'cons.price.idx', 'marital', 'housing', 'emp.var.rate', 'job', 'poutcome', 'loan', 'contact', 'duration', 'age', 'month', 'y', 'pdays', 'nr.employed', 'euribor3m', 'education', 'previous', 'day_of_week'}
+[2026-01-09 00:24:17,829] 66 root - INFO - Actual columns: {'campaign', 'marital', 'housing', 'job', 'poutcome', 'default_status', 'loan', 'contact', 'duration', 'age', 'emp_var_rate', 'month', 'y', 'pdays', 'cons_conf_idx', 'nr_employed', 'euribor3m', 'education', 'previous', 'day_of_week', 'cons_price_idx'}
+[2026-01-09 00:24:17,833] 175 root - INFO - Dataset saved at: Artifacts\01_09_2026_00_24_17\data_validation\invalid\invalid.csv
+[2026-01-09 00:24:17,833] 31 root - INFO - Data Validation Completed

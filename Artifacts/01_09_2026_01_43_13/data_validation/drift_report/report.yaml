@@ -1,0 +1,63 @@
+age:
+  drift_detected: false
+  js_divergence: 0.0
+campaign:
+  drift_detected: false
+  js_divergence: 0.0
+cons_conf_idx:
+  drift_detected: false
+  js_divergence: 0.0
+cons_price_idx:
+  drift_detected: false
+  js_divergence: 0.0
+contact:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+day_of_week:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+default_status:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+duration:
+  drift_detected: false
+  js_divergence: 0.0
+education:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+emp_var_rate:
+  drift_detected: false
+  js_divergence: 0.0
+euribor3m:
+  drift_detected: false
+  js_divergence: 0.0
+housing:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+job:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+loan:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+marital:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+month:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+nr_employed:
+  drift_detected: false
+  js_divergence: 0.0
+pdays:
+  drift_detected: false
+  js_divergence: 0.0
+poutcome:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null
+previous:
+  drift_detected: false
+  js_divergence: 0.0
+y:
+  drift_detected: Not Applicable (Non-numeric)
+  js_divergence: null

@@ -1,0 +1,19 @@
+[2026-01-09 01:27:02,414] 22 root - INFO - Exporting the data from source to feature store
+[2026-01-09 01:27:02,414] 65 root - INFO - starting data ingestion
+[2026-01-09 01:27:02,663] 71 root - INFO - Data ingestion completed. Feature store path: Artifacts\01_09_2026_01_27_02\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:27:02,663] 25 root - INFO - Data Ingestion Completed
+[2026-01-09 01:27:02,663] 47 root - INFO - Schema file loaded successfully
+[2026-01-09 01:27:02,663] 29 root - INFO - Data Starting data validation
+[2026-01-09 01:27:02,663] 17 root - INFO - Reading data from: Artifacts\01_09_2026_01_27_02\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:27:02,671] 26 root - INFO - Columns after standardization: ['age', 'job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'duration', 'campaign', 'pdays', 'previous', 'poutcome', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed', 'y']
+[2026-01-09 01:27:02,671] 17 root - INFO - Reading data from: Artifacts\01_09_2026_01_27_02\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:27:02,673] 26 root - INFO - Columns after standardization: ['age', 'job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'duration', 'campaign', 'pdays', 'previous', 'poutcome', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed', 'y']
+[2026-01-09 01:27:02,673] 62 root - INFO - Expected columns: {'housing', 'duration', 'euribor3m', 'default_status', 'previous', 'month', 'marital', 'nr_employed', 'loan', 'day_of_week', 'emp_var_rate', 'education', 'campaign', 'pdays', 'y', 'poutcome', 'age', 'contact', 'cons_price_idx', 'cons_conf_idx', 'job'}
+[2026-01-09 01:27:02,673] 63 root - INFO - Actual columns: {'housing', 'duration', 'euribor3m', 'default_status', 'previous', 'month', 'marital', 'nr_employed', 'loan', 'day_of_week', 'emp_var_rate', 'education', 'campaign', 'pdays', 'y', 'poutcome', 'age', 'contact', 'cons_price_idx', 'cons_conf_idx', 'job'}
+[2026-01-09 01:27:02,682] 147 root - INFO - Drift report saved at: Artifacts\01_09_2026_01_27_02\data_validation\drift_report\report.yaml
+[2026-01-09 01:27:02,686] 172 root - INFO - Dataset saved at: Artifacts\01_09_2026_01_27_02\data_validation\validated\validated.csv
+[2026-01-09 01:27:02,686] 32 root - INFO - Data Validation Completed
+[2026-01-09 01:27:02,686] 52 root - INFO - DataTransformation initialized successfully
+[2026-01-09 01:27:02,686] 36 root - INFO - Data Starting data transformation
+[2026-01-09 01:27:02,686] 109 root - INFO - Starting data transformation
+[2026-01-09 01:27:02,686] 59 root - INFO - Reading data from: Artifacts\01_09_2026_01_27_02\data_validation\validated\validated.csv

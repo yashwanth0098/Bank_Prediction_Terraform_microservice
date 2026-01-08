@@ -1,0 +1,19 @@
+pandas 
+numpy 
+matplotlib
+scikit-learn
+pyaml
+mlflow
+xgboost
+sqlalchemy
+imbalanced-learn
+mysql-connector-python
+requests
+fastapi
+uvicorn
+dagshub
+pytest
+python-multipart
+
+
+# -e .

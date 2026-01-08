@@ -1,0 +1,26 @@
+[2026-01-09 01:42:31,670] 22 root - INFO - Exporting the data from source to feature store
+[2026-01-09 01:42:31,670] 65 root - INFO - starting data ingestion
+[2026-01-09 01:42:31,926] 71 root - INFO - Data ingestion completed. Feature store path: Artifacts\01_09_2026_01_42_31\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:42:31,926] 25 root - INFO - Data Ingestion Completed
+[2026-01-09 01:42:31,926] 47 root - INFO - Schema file loaded successfully
+[2026-01-09 01:42:31,926] 29 root - INFO - Data Starting data validation
+[2026-01-09 01:42:31,926] 17 root - INFO - Reading data from: Artifacts\01_09_2026_01_42_31\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:42:31,926] 26 root - INFO - Columns after standardization: ['age', 'job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'duration', 'campaign', 'pdays', 'previous', 'poutcome', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed', 'y']
+[2026-01-09 01:42:31,926] 17 root - INFO - Reading data from: Artifacts\01_09_2026_01_42_31\data_ingestion\feature_store\bank_data.csv
+[2026-01-09 01:42:31,926] 26 root - INFO - Columns after standardization: ['age', 'job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'duration', 'campaign', 'pdays', 'previous', 'poutcome', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed', 'y']
+[2026-01-09 01:42:31,926] 62 root - INFO - Expected columns: {'housing', 'duration', 'campaign', 'emp_var_rate', 'euribor3m', 'pdays', 'age', 'default_status', 'day_of_week', 'marital', 'y', 'job', 'poutcome', 'cons_conf_idx', 'previous', 'loan', 'education', 'cons_price_idx', 'month', 'nr_employed', 'contact'}
+[2026-01-09 01:42:31,926] 63 root - INFO - Actual columns: {'housing', 'duration', 'campaign', 'emp_var_rate', 'euribor3m', 'pdays', 'age', 'default_status', 'day_of_week', 'marital', 'y', 'job', 'poutcome', 'cons_conf_idx', 'previous', 'loan', 'education', 'cons_price_idx', 'month', 'nr_employed', 'contact'}
+[2026-01-09 01:42:31,944] 147 root - INFO - Drift report saved at: Artifacts\01_09_2026_01_42_31\data_validation\drift_report\report.yaml
+[2026-01-09 01:42:31,947] 172 root - INFO - Dataset saved at: Artifacts\01_09_2026_01_42_31\data_validation\validated\validated.csv
+[2026-01-09 01:42:31,948] 32 root - INFO - Data Validation Completed
+[2026-01-09 01:42:31,948] 52 root - INFO - DataTransformation initialized successfully
+[2026-01-09 01:42:31,948] 36 root - INFO - Data Starting data transformation
+[2026-01-09 01:42:31,948] 109 root - INFO - Starting data transformation
+[2026-01-09 01:42:31,948] 59 root - INFO - Reading data from: Artifacts\01_09_2026_01_42_31\data_validation\validated\validated.csv
+[2026-01-09 01:42:31,951] 130 root - INFO - Train-test split completed
+[2026-01-09 01:42:31,958] 71 root - INFO - Numeric columns: ['age', 'duration', 'campaign', 'pdays', 'previous', 'emp_var_rate', 'cons_price_idx', 'cons_conf_idx', 'euribor3m', 'nr_employed']
+[2026-01-09 01:42:31,958] 72 root - INFO - Categorical columns: ['job', 'marital', 'education', 'default_status', 'housing', 'loan', 'contact', 'month', 'day_of_week', 'poutcome']
+[2026-01-09 01:42:31,969] 138 root - INFO - Encoding and scaling completed
+[2026-01-09 01:42:34,120] 146 root - INFO - Class imbalance handled using SMOTETomek
+[2026-01-09 01:42:34,127] 168 root - INFO - Transformed data and preprocessor saved successfully
+[2026-01-09 01:42:34,127] 39 root - INFO - Data Transformation Completed
