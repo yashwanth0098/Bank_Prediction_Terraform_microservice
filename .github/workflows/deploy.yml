@@ -1,0 +1,49 @@
+# name: Deploy Serving Service (AKS)
+
+# on:
+#   push:
+#     branches: [ main ]
+
+# jobs:
+#   deploy:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       # Checkout
+#       - uses: actions/checkout@v3
+
+#       # Azure Login
+#       - name: Azure Login
+#         uses: azure/login@v1
+#         with:
+#           creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+#       # Login to ACR
+#       - name: Login to ACR
+#         run: |
+#           az acr login --name ${{ secrets.ACR_NAME }}
+
+#       # Build Docker image
+#       - name: Build Docker Image
+#         run: |
+#           docker build \
+#             -t ${{ secrets.ACR_LOGIN_SERVER }}/serving-service:latest \
+#             -f services/serving_service/Dockerfile .
+
+#       # Push Docker image
+#       - name: Push Docker Image
+#         run: |
+#           docker push ${{ secrets.ACR_LOGIN_SERVER }}/serving-service:latest
+
+#       # Set AKS Context
+#       - name: Configure kubectl
+#         run: |
+#           az aks get-credentials \
+#             --resource-group mlops-rg \
+#             --name mlops-aks \
+#             --overwrite-existing
+
+#       # Deploy to Kubernetes
+#       - name: Deploy Serving API
+#         run: |
+#           kubectl apply -f k8s/serving-deployment.yaml
