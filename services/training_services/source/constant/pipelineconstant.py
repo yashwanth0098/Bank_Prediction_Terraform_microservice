@@ -2,7 +2,7 @@ import os
 
 
 ARTIFACT_DIR = "Artifacts"
-PIPELINE_NAME = "bank_deposit"
+PIPELINE_NAME = "Bank_Deposit"
 TARGET_COLUMN='y'
 FILE_NAME = "bank_data.csv"
 

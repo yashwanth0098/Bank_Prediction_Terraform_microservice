@@ -1,11 +1,9 @@
 import os
 import sys
 from typing import Dict
-
 import numpy as np
 import pandas as pd
 from scipy.spatial.distance import jensenshannon
-
 from services.training_services.source.constant import pipelineconstant as pipelineconstants
 from services.training_services.source.entity.artifacts import DataValidationArtifact
 from services.training_services.source.entity.artifacts import DataIngestionArtifact
@@ -43,15 +41,13 @@ class DataValidation:
             self.schema_config: Dict = read_yaml_file(SCHEMA_FILE_PATH)
             if not self.schema_config or "columns" not in self.schema_config:
                 raise ValueError("Invalid or empty schema file")
-
             logging.info("Schema file loaded successfully")
-
         except Exception as e:
             raise BankException(e, sys)
 
 
 
-    def validate_number_of_columns(self, dataframe: pd.DataFrame) -> bool:
+    def validate_number_of_columns(self, dataframe: pd.DataFrame) -> bool: ##kind of abstraction for data validation_initiate
         """
         Validate whether dataframe columns match schema columns
         """
@@ -74,7 +70,7 @@ class DataValidation:
         bins: int = 5,
     ) -> float:
         """
-        Calculate Jensen–Shannon divergence for numeric columns
+        Calculate Jensen-Shannon divergence for numeric columns
         JS divergence ∈ [0, 1]
         """
         try:
@@ -179,7 +175,6 @@ class DataValidation:
         try:
             # Current data
             current_df =read_data(self.data_ingestion_artifact.feature_store_file_path)
-
 
             # Base data (reference)
             base_df = read_data(self.data_ingestion_artifact.feature_store_file_path)

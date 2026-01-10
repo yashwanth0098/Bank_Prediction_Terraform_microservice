@@ -11,7 +11,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, OrdinalEncoder
 from sklearn.model_selection import train_test_split
 from imblearn.combine import SMOTETomek
-
+import shutil
 
 from services.training_services.source.entity.config import DataTransformationConfig
 from services.training_services.source.entity.artifacts import DataValidationArtifact, DataTransformationArtifact
@@ -19,11 +19,6 @@ from services.training_services.source.constant import pipelineconstant as pipel
 from services.training_services.source.exception.exception import BankException
 from services.training_services.source.logging.logging import logging
 from services.training_services.source.utilis.main_utilis.utilis import load_schema
-
-
-
-
-
 
 
 
@@ -165,6 +160,10 @@ class DataTransformation:
                 self.data_transformation_config.preprocessor_object_file_path,
             )
 
+            shutil.copy(
+                self.data_transformation_config.preprocessor_object_file_path,
+                os.path.join('final_model', "preprocessor.pkl")
+            )
             logging.info("Transformed data and preprocessor saved successfully")
             
 

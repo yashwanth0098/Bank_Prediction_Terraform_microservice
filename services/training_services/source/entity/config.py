@@ -1,10 +1,7 @@
 from datetime import datetime
 import os
-
 from typing import Optional
 from services.training_services.source.constant import pipelineconstant as pipelineconstants
-
-
 
 
 print(pipelineconstants.ARTIFACT_DIR)
@@ -15,10 +12,9 @@ class TrainingPipelineConfig:
         if timestamp is None:
             timestamp=datetime.now()
             timestamp= timestamp.strftime("%m_%d_%Y_%H_%M_%S")
-            
             self.pipeline_name= pipelineconstants.PIPELINE_NAME
             self.artifact_name= pipelineconstants.ARTIFACT_DIR
-            self.model_dir = os.path.join("final_models")
+            self.model_dir = os.path.join("final_model")
             self.artifact_dir =os.path.join(self.artifact_name, timestamp)
             self.timestamp= timestamp
             

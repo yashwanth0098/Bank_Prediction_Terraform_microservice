@@ -222,7 +222,7 @@ class ModelTrainer:
 
                 mlflow.sklearn.log_model(
                     sk_model=final_pipeline,
-                    artifact_path="model",
+                    name="model",
                     registered_model_name="Bank_Term_Deposit_Prediction_Azure_Aws",
                 )
 

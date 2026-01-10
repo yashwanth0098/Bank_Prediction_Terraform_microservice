@@ -4,4 +4,8 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-
+my_package.egg-info/
+dist/
+build/
+Artifacts/
+logs/

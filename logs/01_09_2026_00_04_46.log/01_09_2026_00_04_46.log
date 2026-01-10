@@ -1,4 +1,0 @@
-[2026-01-09 00:05:00,721] 21 root - INFO - Exporting the data from source to feature store
-[2026-01-09 00:05:00,721] 65 root - INFO - starting data ingestion
-[2026-01-09 00:05:00,955] 71 root - INFO - Data ingestion completed. Feature store path: Artifacts\01_09_2026_00_05_00\data_ingestion\feature_store\bank_data.csv
-[2026-01-09 00:05:00,955] 24 root - INFO - Data Ingestion Completed

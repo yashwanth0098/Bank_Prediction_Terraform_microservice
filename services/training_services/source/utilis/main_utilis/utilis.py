@@ -12,7 +12,7 @@ from typing import List, Dict
 from services.training_services.source.constant.pipelineconstant import SCHEMA_FILE_PATH
 from sklearn.model_selection import GridSearchCV
 
-def read_data(file_path: str) -> pd.DataFrame:
+def read_data(file_path: str)-> pd.DataFrame:
     try:
         logging.info(f"Reading data from: {file_path}")
 
