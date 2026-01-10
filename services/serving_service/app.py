@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException, UploadFile, File
 from pydantic import BaseModel
 from typing import List
 import pandas as pd
+import os
 
 from services.serving_service.model_loader import load_model
 
@@ -14,11 +15,18 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Load model once at startup
+# Load model once at startup (MLflow Registry)
 model = load_model()
 
-# Classification threshold (keep in sync with training)
+# Threshold used only internally
 PREDICTION_THRESHOLD = 0.5
+
+
+# =====================================================
+# OUTPUT CONFIG
+# =====================================================
+PREDICTIONS_DIR = "predictions"
+os.makedirs(PREDICTIONS_DIR, exist_ok=True)
 
 
 # =====================================================
@@ -56,8 +64,7 @@ class PredictionRequest(BaseModel):
 
 
 class PredictionResponse(BaseModel):
-    prediction: int
-    probability: float
+    y: str  # "yes" or "no"
 
 
 # =====================================================
@@ -88,7 +95,7 @@ def enforce_schema(df: pd.DataFrame) -> pd.DataFrame:
     """
     for col in FEATURE_COLUMNS:
         if col not in df.columns:
-            df[col] = 0  # safe default for missing features
+            df[col] = 0
 
     return df[FEATURE_COLUMNS]
 
@@ -110,12 +117,9 @@ def predict(request: PredictionRequest):
         df = enforce_schema(df)
 
         probability = model.predict_proba(df)[0][1]
-        prediction = int(probability >= PREDICTION_THRESHOLD)
+        y = "yes" if probability >= PREDICTION_THRESHOLD else "no"
 
-        return PredictionResponse(
-            prediction=prediction,
-            probability=round(float(probability), 4),
-        )
+        return PredictionResponse(y=y)
 
     except Exception as e:
         print("SINGLE PREDICTION ERROR:", e)
@@ -128,7 +132,7 @@ def predict(request: PredictionRequest):
 @app.post("/predict-file")
 async def predict_file(file: UploadFile = File(...)):
     try:
-        if not file.filename.endswith(".csv"):
+        if not file.filename.lower().endswith(".csv"):
             raise HTTPException(
                 status_code=400,
                 detail="Only CSV files are supported",
@@ -136,21 +140,26 @@ async def predict_file(file: UploadFile = File(...)):
 
         df = pd.read_csv(file.file)
 
-        # Drop target column if accidentally included
-        for col in ["y", "target", "deposit"]:
-            if col in df.columns:
-                df.drop(columns=[col], inplace=True)
+        # Remove target column if accidentally included
+        if "y" in df.columns:
+            df.drop(columns=["y"], inplace=True)
 
         df = enforce_schema(df)
 
         probabilities = model.predict_proba(df)[:, 1]
-        predictions = (probabilities >= PREDICTION_THRESHOLD).astype(int)
+        df["y"] = ["yes" if p >= PREDICTION_THRESHOLD else "no" for p in probabilities]
 
-        df["prediction"] = predictions
-        df["probability"] = probabilities.round(4)
+        timestamp = pd.Timestamp.now().strftime("%Y%m%d_%H%M%S")
+        output_path = os.path.join(
+            PREDICTIONS_DIR,
+            f"predictions_{timestamp}.csv",
+        )
+
+        df.to_csv(output_path, index=False)
 
         return {
             "rows": len(df),
+            "predictions_file": output_path,
             "preview": df.head(10).to_dict(orient="records"),
         }
 
